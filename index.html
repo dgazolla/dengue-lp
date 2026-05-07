@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dengue Zero — Juntos Contra o Aedes Aegypti</title>
+  <meta name="description"
+    content="Campanha de conscientização contra a dengue, zika e chikungunya. Elimine criadouros e proteja sua família." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Homemade+Apple&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Particles background -->
+  <div id="particles-bg"></div>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <nav class="navbar">
+      <div class="logo">
+        <span class="logo-icon">🦟</span>
+        <span>Dengue<strong>Zero</strong></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#criadouros">Criadouros</a></li>
+        <li><a href="#sintomas">Sintomas</a></li>
+        <li><a href="#dados">Dados</a></li>
+        <li><a href="#jogos">Jogos</a></li>
+        <li><a href="#acao" class="btn-nav">Me Proteger</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">⚠️ Alerta Nacional de Saúde Pública</p>
+
+      <!-- Title with mosquito overlay -->
+      <div class="title-wrapper" id="titleWrapper">
+        <h1 class="hero-title" id="heroTitle">
+          <span>NÃO DEIXE</span>
+          <span>ÁGUA PARADA</span>
+        </h1>
+        <canvas id="mosquitoCanvas"></canvas>
+      </div>
+
+      <p class="hero-subtitle">
+        Um único recipiente com água parada pode abrigar <strong>centenas de larvas</strong>.<br />
+        Passe o mouse e veja o que você pode fazer.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#criadouros" class="btn-primary">Eliminar Criadouros</a>
+        <a href="#sintomas" class="btn-secondary">Ver Sintomas</a>
+      </div>
+
+      <div class="hero-badges">
+        <div class="badge">🦟 Aedes Aegypti</div>
+        <div class="badge">🦠 Dengue</div>
+        <div class="badge">🧬 Zika</div>
+        <div class="badge">💢 Chikungunya</div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- COUNTER SECTION -->
+  <section class="counter-section" id="dados">
+    <div class="container">
+      <p class="section-eyebrow">Números que assustam</p>
+      <h2 class="section-title">A Dengue em Números</h2>
+      <div class="counters-grid">
+        <div class="counter-card phone-card" id="card1">
+          <div class="counter-icon">🏥</div>
+          <div class="counter-value" data-target="1500000" data-suffix=" casos">0</div>
+          <div class="counter-label">Casos em 2024 (Brasil)</div>
+        </div>
+        <div class="counter-card phone-card" id="card2">
+          <div class="counter-icon">💀</div>
+          <div class="counter-value" data-target="1500" data-suffix=" mortes">0</div>
+          <div class="counter-label">Óbitos registrados</div>
+        </div>
+        <div class="counter-card phone-card" id="card3">
+          <div class="counter-icon">🌡️</div>
+          <div class="counter-value" data-target="7" data-suffix=" dias">0</div>
+          <div class="counter-label">Duração média da febre</div>
+        </div>
+        <div class="counter-card phone-card" id="card4">
+          <div class="counter-icon">⏱️</div>
+          <div class="counter-value" data-target="7" data-suffix=" min">0</div>
+          <div class="counter-label">Para eliminar um criadouro</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRIADOUROS SECTION -->
+  <section class="criadouros-section" id="criadouros">
+    <div class="container">
+      <p class="section-eyebrow">Onde eles se reproduzem</p>
+      <h2 class="section-title">Elimine os Criadouros</h2>
+      <p class="section-desc">O mosquito Aedes aegypti se reproduz em água parada limpa. Veja os principais criadouros e
+        como eliminá-los.</p>
+
+      <div class="criadouros-grid">
+        <div class="criadouro-card">
+          <div class="criadouro-emoji">🪣</div>
+          <h3>Baldes e Tambores</h3>
+          <p>Mantenha sempre tampados ou virados. Troque a água a cada 3 dias.</p>
+          <div class="criadouro-risk high">Risco Alto</div>
+        </div>
+        <div class="criadouro-card">
+          <div class="criadouro-emoji">🌿</div>
+          <h3>Vasos de Plantas</h3>
+          <p>Coloque areia nos pratinhos ou esvazie regularmente. Evite água acumulada.</p>
+          <div class="criadouro-risk high">Risco Alto</div>
+        </div>
+        <div class="criadouro-card">
+          <div class="criadouro-emoji">🛞</div>
+          <h3>Pneus Velhos</h3>
+          <p>Descarte nos postos de coleta ou mantenha protegidos da chuva.</p>
+          <div class="criadouro-risk high">Risco Alto</div>
+        </div>
+        <div class="criadouro-card">
+          <div class="criadouro-emoji">🏊</div>
+          <h3>Piscinas</h3>
+          <p>Mantenha sempre tratada com cloro e coberta quando não utilizada.</p>
+          <div class="criadouro-risk medium">Risco Médio</div>
+        </div>
+        <div class="criadouro-card">
+          <div class="criadouro-emoji">🍶</div>
+          <h3>Garrafas e Latas</h3>
+          <p>Descarte corretamente ou armazene virados para baixo.</p>
+          <div class="criadouro-risk medium">Risco Médio</div>
+        </div>
+        <div class="criadouro-card">
+          <div class="criadouro-emoji">🏠</div>
+          <h3>Calhas e Telhados</h3>
+          <p>Limpe regularmente para evitar acúmulo de folhas e água da chuva.</p>
+          <div class="criadouro-risk medium">Risco Médio</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SINTOMAS SECTION -->
+  <section class="sintomas-section" id="sintomas">
+    <div class="container">
+      <p class="section-eyebrow">Reconheça os sinais</p>
+      <h2 class="section-title">Sintomas das Doenças</h2>
+
+      <div class="disease-deck-wrapper">
+        <div class="disease-deck" id="diseaseDeck">
+          <!-- Cartas das doenças (Empilhadas embaixo) -->
+          <div class="deck-card dengue" data-disease="dengue">
+            <span class="card-icon">🦟</span>
+            <span class="card-title">Dengue</span>
+          </div>
+          <div class="deck-card zika" data-disease="zika">
+            <span class="card-icon">🧬</span>
+            <span class="card-title">Zika</span>
+          </div>
+          <div class="deck-card chikungunya" data-disease="chikungunya">
+            <span class="card-icon">💢</span>
+            <span class="card-title">Chikungunya</span>
+          </div>
+          
+          <!-- Pivô Central (Fica por cima) -->
+          <div class="deck-pivot" id="deckPivot">
+            <span class="pivot-icon">🦟</span>
+            <span class="pivot-label">Clique para ver</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="disease-panels">
+        <div class="disease-panels-inner">
+          <div class="disease-panel" id="panel-dengue">
+          <div class="disease-info">
+            <div class="disease-header">
+              <span class="disease-emoji">🦟</span>
+              <div>
+                <h3>Dengue</h3>
+                <p>Período de incubação: 4 a 10 dias após a picada</p>
+              </div>
+            </div>
+            <div class="symptoms-list">
+              <div class="symptom">🌡️ Febre alta (acima de 38°C) de início súbito</div>
+              <div class="symptom">🦴 Dores intensas no corpo e nas articulações</div>
+              <div class="symptom">👁️ Dor atrás dos olhos</div>
+              <div class="symptom">🤢 Náuseas e vômitos</div>
+              <div class="symptom">🔴 Manchas vermelhas na pele</div>
+              <div class="symptom">😴 Cansaço extremo</div>
+            </div>
+            <div class="alert-box">
+              ⚠️ <strong>Sinais de Alerta:</strong> Dor abdominal intensa, vômitos persistentes, sangramentos — procure
+              um serviço de saúde imediatamente!
+            </div>
+          </div>
+        </div>
+
+        <div class="disease-panel" id="panel-zika">
+          <div class="disease-info">
+            <div class="disease-header">
+              <span class="disease-emoji">🧬</span>
+              <div>
+                <h3>Zika Vírus</h3>
+                <p>Período de incubação: 3 a 14 dias após a picada</p>
+              </div>
+            </div>
+            <div class="symptoms-list">
+              <div class="symptom">🌡️ Febre baixa</div>
+              <div class="symptom">🔴 Manchas vermelhas no corpo (exantema)</div>
+              <div class="symptom">👁️ Conjuntivite (olhos vermelhos)</div>
+              <div class="symptom">🦴 Dores nas articulações</div>
+              <div class="symptom">🤕 Dor de cabeça</div>
+            </div>
+            <div class="alert-box warning">
+              🤰 <strong>Atenção Gestantes:</strong> O Zika pode causar microcefalia no bebê. Grávidas devem redobrar os
+              cuidados e consultar o médico!
+            </div>
+          </div>
+        </div>
+
+        <div class="disease-panel" id="panel-chikungunya">
+          <div class="disease-info">
+            <div class="disease-header">
+              <span class="disease-emoji">💢</span>
+              <div>
+                <h3>Chikungunya</h3>
+                <p>Período de incubação: 4 a 8 dias após a picada</p>
+              </div>
+            </div>
+            <div class="symptoms-list">
+              <div class="symptom">🌡️ Febre alta de início súbito</div>
+              <div class="symptom">🦴 Dor articular muito intensa (incapacitante)</div>
+              <div class="symptom">🤕 Dor de cabeça</div>
+              <div class="symptom">🔴 Manchas na pele</div>
+              <div class="symptom">😴 Cansaço extremo</div>
+              <div class="symptom">😖 Pode durar meses (fase crônica)</div>
+            </div>
+            <div class="alert-box">
+              ⚠️ <strong>Atenção:</strong> As dores articulares podem persistir por meses ou anos. Não se automedique —
+              procure um médico!
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DICAS SECTION -->
+  <section class="dicas-section">
+    <div class="container">
+      <!-- Section header spans full width -->
+      <div class="dicas-header">
+        <p class="section-eyebrow">Proteção é simples</p>
+        <h2 class="section-title">Como se Proteger</h2>
+      </div>
+
+      <div class="dicas-layout">
+        <div class="dicas-left">
+          <div class="sticky-image-container">
+            <img src="protecao_dengue.png" alt="Pessoa em ambiente limpo e protegido" class="dicas-image" />
+          </div>
+        </div>
+
+        <div class="dicas-right">
+          <div class="dicas-deck">
+            <div class="dica-card" style="--index: 0">
+              <div class="dica-card-header">
+                <div class="dica-num">01</div>
+                <h3 class="dica-title">Elimine a água parada</h3>
+              </div>
+              <div class="dica-body">
+                <p>Verifique sua casa pelo menos uma vez por semana. Qualquer recipiente com água pode se tornar um criadouro em 7 dias.</p>
+              </div>
+            </div>
+            <div class="dica-card" style="--index: 1">
+              <div class="dica-card-header">
+                <div class="dica-num">02</div>
+                <h3 class="dica-title">Use repelente</h3>
+              </div>
+              <div class="dica-body">
+                <p>Aplique repelente registrado na ANVISA em toda a pele exposta, especialmente ao amanhecer e ao entardecer.</p>
+              </div>
+            </div>
+            <div class="dica-card" style="--index: 2">
+              <div class="dica-card-header">
+                <div class="dica-num">03</div>
+                <h3 class="dica-title">Vista roupas adequadas</h3>
+              </div>
+              <div class="dica-body">
+                <p>Prefira roupas de manga longa e calças compridas em áreas de risco. Escolha tecidos claros.</p>
+              </div>
+            </div>
+            <div class="dica-card" style="--index: 3">
+              <div class="dica-card-header">
+                <div class="dica-num">04</div>
+                <h3 class="dica-title">Use telas e mosquiteiros</h3>
+              </div>
+              <div class="dica-body">
+                <p>Instale telas nas janelas e use mosquiteiros nas camas, especialmente para crianças e idosos.</p>
+              </div>
+            </div>
+            <div class="dica-card" style="--index: 4">
+              <div class="dica-card-header">
+                <div class="dica-num">05</div>
+                <h3 class="dica-title">Vacinação</h3>
+              </div>
+              <div class="dica-body">
+                <p>A vacina contra dengue está disponível. Consulte seu médico e verifique sua elegibilidade no posto de saúde.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORY GAME SECTION -->
+  <section class="game-section" id="jogos">
+    <div class="container">
+      <p class="section-eyebrow">Aprenda brincando</p>
+      <h2 class="section-title">Jogo da Memória</h2>
+      <p class="section-desc">Encontre os pares! Cada par representa um criadouro ou proteção contra a dengue.</p>
+
+      <div class="game-wrapper">
+        <div class="game-stats">
+          <div class="game-stat">
+            <span class="game-stat-label">Acertos</span>
+            <span class="game-stat-value" id="score">0</span>
+          </div>
+          <div class="game-stat">
+            <span class="game-stat-label">Tentativas</span>
+            <span class="game-stat-value" id="attempts">0</span>
+          </div>
+          <div class="game-stat">
+            <span class="game-stat-label">Pares</span>
+            <span class="game-stat-value">4/4</span>
+          </div>
+        </div>
+
+        <div class="memory-game" id="gameBoard"></div>
+
+        <div id="game-win-msg" class="game-win-msg" style="display:none">
+          🎉 Parabéns! Você encontrou todos os pares!<br />
+          <small>Agora elimine os criadouros de verdade!</small>
+        </div>
+
+        <button class="reset-btn" id="resetBtn" onclick="resetGame()">🔄 Reiniciar Jogo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MITO OU VERDADE SECTION -->
+  <section class="myth-section">
+    <div class="container">
+      <p class="section-eyebrow">Teste seu conhecimento</p>
+      <h2 class="section-title">Mito ou Verdade?</h2>
+      <p class="section-desc">Clique nas cartas para revelar a resposta. Você sabe mesmo o que é verdade sobre a dengue?
+      </p>
+
+      <div class="myth-score-bar">
+        <span id="myth-counter">0 de 6 acertos (0 respondidas)</span>
+      </div>
+
+      <div class="flip-container">
+
+        <div class="myth-card" data-answer="mito">
+          <div class="myth-inner">
+            <div class="myth-front">
+              <div class="myth-q-icon">❓</div>
+              <p>Ar-condicionado mata o mosquito da dengue?</p>
+              <div class="myth-actions">
+                <button class="btn-quiz btn-verdade" onclick="answerQuiz(this, 'verdade')">Verdade</button>
+                <button class="btn-quiz btn-mito" onclick="answerQuiz(this, 'mito')">Mito</button>
+              </div>
+            </div>
+            <div class="myth-back mito">
+              <div class="quiz-feedback"></div>
+              <div class="myth-verdict">❌ MITO</div>
+              <p>O frio apenas deixa o mosquito menos ativo. Ele sobrevive e retorna ao esquentar.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-card" data-answer="mito">
+          <div class="myth-inner">
+            <div class="myth-front">
+              <div class="myth-q-icon">❓</div>
+              <p>Vitamina B afasta o mosquito da dengue?</p>
+              <div class="myth-actions">
+                <button class="btn-quiz btn-verdade" onclick="answerQuiz(this, 'verdade')">Verdade</button>
+                <button class="btn-quiz btn-mito" onclick="answerQuiz(this, 'mito')">Mito</button>
+              </div>
+            </div>
+            <div class="myth-back mito">
+              <div class="quiz-feedback"></div>
+              <div class="myth-verdict">❌ MITO</div>
+              <p>Não há comprovação científica de que vitaminas do complexo B afastem o Aedes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-card" data-answer="verdade">
+          <div class="myth-inner">
+            <div class="myth-front">
+              <div class="myth-q-icon">❓</div>
+              <p>Água limpa parada pode criar larvas do mosquito?</p>
+              <div class="myth-actions">
+                <button class="btn-quiz btn-verdade" onclick="answerQuiz(this, 'verdade')">Verdade</button>
+                <button class="btn-quiz btn-mito" onclick="answerQuiz(this, 'mito')">Mito</button>
+              </div>
+            </div>
+            <div class="myth-back verdade">
+              <div class="quiz-feedback"></div>
+              <div class="myth-verdict">✅ VERDADE</div>
+              <p>O Aedes se reproduz preferencialmente em água limpa e parada, não suja.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-card" data-answer="mito">
+          <div class="myth-inner">
+            <div class="myth-front">
+              <div class="myth-q-icon">❓</div>
+              <p>O mosquito pica principalmente à noite?</p>
+              <div class="myth-actions">
+                <button class="btn-quiz btn-verdade" onclick="answerQuiz(this, 'verdade')">Verdade</button>
+                <button class="btn-quiz btn-mito" onclick="answerQuiz(this, 'mito')">Mito</button>
+              </div>
+            </div>
+            <div class="myth-back mito">
+              <div class="quiz-feedback"></div>
+              <div class="myth-verdict">❌ MITO</div>
+              <p>O Aedes aegypti é mais ativo ao amanhecer e entardecer, durante o dia.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-card" data-answer="verdade">
+          <div class="myth-inner">
+            <div class="myth-front">
+              <div class="myth-q-icon">❓</div>
+              <p>Existe vacina contra a dengue disponível no Brasil?</p>
+              <div class="myth-actions">
+                <button class="btn-quiz btn-verdade" onclick="answerQuiz(this, 'verdade')">Verdade</button>
+                <button class="btn-quiz btn-mito" onclick="answerQuiz(this, 'mito')">Mito</button>
+              </div>
+            </div>
+            <div class="myth-back verdade">
+              <div class="quiz-feedback"></div>
+              <div class="myth-verdict">✅ VERDADE</div>
+              <p>Sim! A Qdenga é oferecida pelo SUS para crianças de 10 a 14 anos desde 2024.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="myth-card" data-answer="verdade">
+          <div class="myth-inner">
+            <div class="myth-front">
+              <div class="myth-q-icon">❓</div>
+              <p>Só a fêmea do mosquito transmite a dengue?</p>
+              <div class="myth-actions">
+                <button class="btn-quiz btn-verdade" onclick="answerQuiz(this, 'verdade')">Verdade</button>
+                <button class="btn-quiz btn-mito" onclick="answerQuiz(this, 'mito')">Mito</button>
+              </div>
+            </div>
+            <div class="myth-back verdade">
+              <div class="quiz-feedback"></div>
+              <div class="myth-verdict">✅ VERDADE</div>
+              <p>Apenas a fêmea pica humanos — ela precisa de sangue para amadurecer seus ovos.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- API InfoDengue Section -->
+  <section class="api-section">
+    <!-- Mosquito overlay: populated by JS based on alert level -->
+    <div class="mosquito-overlay" id="mosquitoOverlay" aria-hidden="true"></div>
+    <div class="api-container">
+      <div class="api-header">
+        <h2 class="section-title">Situação em Tempo Real</h2>
+        <p class="section-desc">Consulte os dados mais recentes do Alerta Dengue para as principais capitais
+          brasileiras.</p>
+
+        <div class="api-controls">
+          <label for="citySelect" class="api-label">Selecione uma cidade:</label>
+          <div class="select-wrapper">
+            <select id="citySelect" class="api-select">
+              <option value="3550308" selected>São Paulo - SP</option>
+              <option value="3304557">Rio de Janeiro - RJ</option>
+              <option value="3106200">Belo Horizonte - MG</option>
+              <option value="5300108">Brasília - DF</option>
+              <option value="2927408">Salvador - BA</option>
+              <option value="4106902">Curitiba - PR</option>
+              <option value="2304400">Fortaleza - CE</option>
+              <option value="1302603">Manaus - AM</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="api-results" id="apiResults">
+        <!-- Loader -->
+        <div class="api-loader" id="apiLoader">
+          <div class="spinner"></div>
+          <p>Buscando dados no InfoDengue...</p>
+        </div>
+
+        <!-- Results Content -->
+        <div class="api-content" id="apiContent" style="display: none;">
+          <div class="api-card">
+            <h3 id="apiCityName">São Paulo - SP</h3>
+            <div class="api-stats">
+              <div class="api-stat-item">
+                <span class="api-stat-label">Nível de Alerta</span>
+                <div class="api-alert-badge" id="apiAlertBadge">Verde</div>
+              </div>
+              <div class="api-stat-item">
+                <span class="api-stat-label">Casos Estimados (Semana atual)</span>
+                <span class="api-stat-value" id="apiCasesValue">0</span>
+              </div>
+            </div>
+            <p class="api-disclaimer">Dados fornecidos por <a href="https://info.dengue.mat.br"
+                target="_blank">InfoDengue.mat.br</a></p>
+          </div>
+        </div>
+
+        <!-- Error Content -->
+        <div class="api-error" id="apiError" style="display: none;">
+          <p>Não foi possível carregar os dados no momento. Tente novamente mais tarde.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section" id="acao">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-mosquito-anim">🦟</div>
+        <h2>Compartilhe e Salve Vidas</h2>
+        <p>A conscientização é a melhor vacina. Compartilhe essa campanha com seus amigos e família.</p>
+        <div class="cta-buttons">
+          <button class="btn-share whatsapp" onclick="shareWhatsApp()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+            </svg>
+            WhatsApp
+          </button>
+          <button class="btn-share instagram" onclick="shareInstagram()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+            Instagram
+          </button>
+          <button class="btn-share copy" onclick="copyLink()">
+            🔗 Copiar Link
+          </button>
+        </div>
+        <div id="copy-toast" class="copy-toast">✅ Link copiado!</div>
+      </div>
+    </div>
+  <!-- SPONSORS SECTION -->
+  <section class="sponsors-section">
+    <div class="container">
+      <h3 class="sponsors-title">Realização e Apoio</h3>
+      <div class="sponsors-logos">
+        <div class="sponsor-logo sesi-logo">
+          <span class="logo-text">SESI</span>
+          <span class="logo-subtext">Saúde e Segurança</span>
+        </div>
+        <div class="sponsor-logo ms-logo">
+          <span class="logo-text">Ministério da Saúde</span>
+          <span class="logo-subtext">Governo Federal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-icon">🦟</span>
+          <span>Dengue<strong>Zero</strong></span>
+        </div>
+        <p>Campanha de conscientização pública contra a dengue, zika e chikungunya.<br />Juntos podemos eliminar o Aedes
+          aegypti.</p>
+        <p class="footer-links">
+          <a href="https://www.gov.br/saude" target="_blank">Ministério da Saúde</a> ·
+          <a href="#" target="_blank">Vigilância Epidemiológica</a> ·
+          <a href="tel:136">Disque Saúde: 136</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
